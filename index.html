@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторна робота № 11. Робота з функціями та функціональними виразами у JavaScript</title>
+  <link rel="icon" href="data:,">
+  <script src="main.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192334;
+      --muted: #526073;
+      --line: #dce1e9;
+      --indigo: #473bc3;
+      font: 16px/1.45 Arial, sans-serif;
+      color: var(--ink);
+      background: #f6f7fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: auto; max-width: 70rem; padding: 0 clamp(1rem, 4vw, 3rem) 2rem; }
+    nav, footer, .heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    nav { padding: 1.25rem 0; border-bottom: 1px solid var(--line); font-size: .93rem; }
+    a, button { color: var(--indigo); text-decoration: none; font: inherit; font-weight: 600; }
+    a:hover, button:hover { text-decoration: underline; text-underline-offset: 4px; }
+    nav span { color: var(--muted); }
+    .heading { justify-content: flex-start; gap: 1.1rem; margin: 2rem 0 1.5rem; }
+    .logo {
+      display: flex; align-items: end; justify-content: end; flex: none;
+      width: 4.25rem; height: 4.25rem; padding: .35rem .42rem;
+      background: #f8d74f; color: #171b25; font: bold 2.1rem/1 Arial, sans-serif;
+      letter-spacing: -.06em; border-radius: .45rem;
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.13; letter-spacing: -.04em; margin: 0; }
+    p { margin: .4rem 0 0; color: var(--muted); }
+    .sheet { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: white; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { text-align: left; padding: 1rem 1.25rem; }
+    thead { background: #eef0f6; color: #525f76; font-size: .77rem; text-transform: uppercase; letter-spacing: .08em; }
+    thead th { padding-block: .85rem; }
+    th:first-child { width: 31%; }
+    th:last-child { width: 21%; }
+    tbody tr { border-top: 1px solid var(--line); }
+    tbody tr:focus-within { background: #fcfbff; }
+    .task { display: flex; align-items: baseline; gap: 1rem; }
+    .num { min-width: 1.65rem; font: bold .87rem monospace; color: var(--indigo); }
+    small { display: block; margin-top: .12rem; font-size: .87rem; font-weight: normal; color: var(--muted); }
+    code, output, kbd { font-family: Consolas, "Liberation Mono", monospace; }
+    code { font-size: .99rem; }
+    input {
+      width: 3.8em; padding: .35em .15em; text-align: center; font: inherit; font-weight: 600;
+      background: #f1f0ff; color: #3c30ae; border: 1px solid #d6d3fa; border-radius: .35rem;
+    }
+    #set input { width: 14ch; }
+    :focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+    output { color: #04704f; font-weight: bold; font-size: 1.1rem; overflow-wrap: anywhere; }
+    .error { color: #b12e2e; font: 600 .9rem Arial, sans-serif; }
+    footer { margin-top: 1.1rem; color: var(--muted); font-size: .92rem; flex-wrap: wrap; }
+    kbd { display: inline-block; padding: .08rem .35rem; border: 1px solid #cdd2de; background: white; border-radius: 4px; }
+    button { padding: .45rem 0; border: none; background: none; cursor: pointer; }
+    @media (max-width: 68.5rem) {
+      th, td { padding-inline: .75rem; }
+      .task { gap: .4rem; }
+      code { font-size: .9rem; }
+      #set input { width: 11ch; }
+      output { font-size: 1rem; }
+    }
+    @media (max-width: 57rem) {
+      table, tbody, th, td { display: block; }
+      thead { display: none; }
+      tbody tr { display: grid; grid-template-columns: 1fr auto; padding: 1rem; gap: .65rem; }
+      tbody tr:first-child { border: none; }
+      th:first-child { width: auto; }
+      th, td { padding: 0; }
+      td:last-child { text-align: right; max-width: 12rem; }
+      td:nth-child(2) { grid-area: 2 / 1 / 3 / 3; }
+      code { font-size: 1rem; }
+    }
+    @media (max-width: 36rem) {
+      nav { font-size: .8rem; }
+      .logo { width: 3rem; height: 3rem; font-size: 1.6rem; }
+      .heading { align-items: start; gap: .65rem; margin: 1.5rem 0; }
+      .heading p { font-size: .93rem; }
+      h1 { font-size: 1.55rem; }
+      tbody tr { display: block; }
+      td { margin-top: .6rem; }
+      td:last-child { max-width: none; text-align: left; }
+      output::before { content: "= "; }
+      code { font-size: clamp(.79rem, 3.7vw, 1rem); overflow-wrap: anywhere; }
+      input { width: 3.2em; }
+      #set input { width: 11ch; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span>Лабораторна № 11 · Варіант 1</span>
+  </nav>
+  <main>
+    <header class="heading">
+      <div class="logo" aria-hidden="true">JS</div>
+      <div>
+        <h1>Функції та функціональні вирази</h1>
+        <p>Зміни числа у виклику функції, щоб одразу побачити результат.</p>
+      </div>
+    </header>
+    <noscript>Увімкни JavaScript, щоб виконати завдання.</noscript>
+    <form autocomplete="off">
+      <div class="sheet">
+        <table aria-label="Шість завдань із JavaScript">
+          <thead>
+            <tr><th scope="col">Завдання</th><th scope="col">Виклик функції</th><th scope="col">Результат</th></tr>
+          </thead>
+          <tbody>
+            <tr id="sum">
+              <th scope="row"><div class="task"><span class="num">01</span><div>Сума від 1 до n<small>Іменована функція</small></div></div></th>
+              <td><code>calculateSum(<input aria-label="Верхня межа суми" inputmode="numeric" value="10">)</code></td>
+              <td><output></output></td>
+            </tr>
+            <tr id="product">
+              <th scope="row"><div class="task"><span class="num">02</span><div>Добуток чисел<small>Функціональний вираз</small></div></div></th>
+              <td><code>multiply(<input aria-label="Перший множник" inputmode="decimal" value="6">, <input aria-label="Другий множник" inputmode="decimal" value="7">)</code></td>
+              <td><output></output></td>
+            </tr>
+            <tr id="power">
+              <th scope="row"><div class="task"><span class="num">03</span><div>Піднесення до степеня<small>Стрілкова функція</small></div></div></th>
+              <td><code>power(<input aria-label="Основа" inputmode="decimal" value="2">, <input aria-label="Показник степеня" inputmode="decimal" value="8">)</code></td>
+              <td><output></output></td>
+            </tr>
+            <tr id="series">
+              <th scope="row"><div class="task"><span class="num">04</span><div>Гармонічний ряд<small>Рекурсія, до 1000 членів</small></div></div></th>
+              <td><code>harmonicSeries(<input aria-label="Кількість членів ряду" inputmode="numeric" value="5">)</code></td>
+              <td><output></output></td>
+            </tr>
+            <tr id="closure">
+              <th scope="row"><div class="task"><span class="num">05</span><div>Створення множника<small>Замикання</small></div></div></th>
+              <td><code>createMultiplier(<input aria-label="Збережений множник" inputmode="decimal" value="3">)(<input aria-label="Число для множення" inputmode="decimal" value="7">)</code></td>
+              <td><output></output></td>
+            </tr>
+            <tr id="set">
+              <th scope="row"><div class="task"><span class="num">06*</span><div>Квадрати елементів Set<small>Колбек square(x) = x²</small></div></div></th>
+              <td><code>processSet(new Set([<input aria-label="Числа через кому" value="1,2,2,3,4">]), square)</code></td>
+              <td><output></output></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <footer>
+        <button type="reset">↺ &nbsp;Відновити приклади</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>
